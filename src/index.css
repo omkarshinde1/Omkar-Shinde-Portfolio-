@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* 1. Global Reset & Performance */
+html {
+  scroll-behavior: auto; /* Required for Lenis smooth scrolling */
+}
+
+body {
+  /* Back to fixed dark colors */
+  background-color: #030303; 
+  color: #ffffff;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  
+  /* Premium Font Rendering */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Professional Typography Scaling */
+@layer base {
+  h1 {
+    @apply text-[15vw] md:text-[12vw] font-bold leading-[0.85] tracking-tighter uppercase;
+    /* Fixing the Text Gradient Logic - Always White/Transparent for Dark Theme */
+    background: linear-gradient(to bottom, #ffffff 60%, rgba(255,255,255,0.4));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  h2 {
+    @apply text-[10vw] md:text-[8vw] font-bold leading-none uppercase tracking-tighter;
+  }
+  p {
+    @apply text-lg md:text-xl leading-relaxed text-gray-400 font-medium;
+  }
+}
+
+/* 3. The Animated RGB Background Mesh */
+.rgb-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: 
+    radial-gradient(circle at 5% 5%, rgba(34, 211, 238, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 95% 95%, rgba(168, 85, 247, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.02) 0%, transparent 50%);
+  z-index: -1;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+/* 4. Custom Utilities & Animations */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+/* 5. Custom Selection Color */
+::selection {
+  background-color: #22d3ee; 
+  color: #030303;
+}
+
+/* 6. Mobile Magnetic Fallback */
+@media (hover: none) {
+  .magnetic-element {
+    transform: none !important;
+    transition: none !important;
+  }
+}
